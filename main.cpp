@@ -28,12 +28,15 @@ int main() {
     return 1;
   }
 
-  auto* out = new uint32_t[maskWidth * maskHeight]();
-
+//  uint32_t* out = nullptr;
 //  int testCont = 100;
 //  auto a = std::chrono::high_resolution_clock::now();
 //  long long total = 0;
 //  for (int i = 0; i < testCont; ++i) {
+//    if (out != nullptr) {
+//      delete[] out;
+//    }
+//    out = new uint32_t[maskWidth * maskHeight]();
 //    auto start = std::chrono::high_resolution_clock::now();
 //    doSomeStaff(reinterpret_cast<uint32_t*>(colorMask), mask, out, maskWidth, maskHeight);
 //    auto end = std::chrono::high_resolution_clock::now();
@@ -42,6 +45,7 @@ int main() {
 //  total /= testCont;
 //  std::cout << "time: " << total / 1000000 << "." << std::setfill('0') << std::setw(6) << total % 1000000;
 
+  auto* out = new uint32_t[maskWidth * maskHeight]();
   auto start = std::chrono::high_resolution_clock::now();
   doSomeStaff(reinterpret_cast<uint32_t*>(colorMask), mask, out, maskWidth, maskHeight);
   auto end = std::chrono::high_resolution_clock::now();

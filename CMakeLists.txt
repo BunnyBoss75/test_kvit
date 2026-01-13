@@ -3,7 +3,7 @@ project(test_kvit)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_compile_options(-O3)
+add_compile_options(-O3 -flto -funroll-loops -fprefetch-loop-arrays)
 
 add_library(stb_lib STATIC libs/libs_wrap.cpp)
 target_include_directories(stb_lib PUBLIC libs)
